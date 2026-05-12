@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Data Manipulation Language</title>
+        <link rel="stylesheet" href="./manipulación de datos.css">
+    </head>
+    <body>
+        <div class="progress-bar" id="progressBar"></div>
+
+        <div class="presentation">
+
+            <!-- SLIDE A5: DESCRIPCIÓN DE LENGUAJES SQL -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">A5</div>
+                    <h1>Los 4 Lenguajes de SQL</h1>
+                </div>
+                <div class="content">
+                    <h2>Cada lenguaje tiene un propósito específico</h2>
+
+                    <div class="two-columns" style="margin-top: 30px;">
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3
+                                    style="color: white; margin-top: 0; font-size: 24px;">DML
+                                    - Data Manipulation Language</h3>
+                                <p
+                                    style="color: white; font-size: 18px; margin: 15px 0;">
+                                    <strong>Propósito:</strong> Manipular los
+                                    datos dentro de las tablas
+                                </p>
+                                <ul
+                                    style="color: white; font-size: 16px; line-height: 1.8; margin: 10px 0;">
+                                    <li><strong>SELECT:</strong> Consultar
+                                        datos</li>
+                                    <li><strong>INSERT:</strong> Agregar nuevos
+                                        registros</li>
+                                    <li><strong>UPDATE:</strong> Modificar
+                                        registros existentes</li>
+                                    <li><strong>DELETE:</strong> Eliminar
+                                        registros</li>
+                                </ul>
+                                <p
+                                    style="color: white; font-size: 16px; margin-top: 15px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 4px;">
+                                    💡 Es el lenguaje que más usarás día a día
+                                </p>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; border: none;">
+                                <h3
+                                    style="color: white; margin-top: 0; font-size: 24px;">DDL
+                                    - Data Definition Language</h3>
+                                <p
+                                    style="color: white; font-size: 18px; margin: 15px 0;">
+                                    <strong>Propósito:</strong> Definir y
+                                    modificar la estructura de la base de datos
+                                </p>
+                                <ul
+                                    style="color: white; font-size: 16px; line-height: 1.8; margin: 10px 0;">
+                                    <li><strong>CREATE:</strong> Crear tablas,
+                                        bases de datos</li>
+                                    <li><strong>ALTER:</strong> Modificar
+                                        estructura de tablas</li>
+                                    <li><strong>DROP:</strong> Eliminar tablas o
+                                        bases de datos</li>
+                                    <li><strong>TRUNCATE:</strong> Vaciar tabla
+                                        (sin eliminarla)</li>
+                                </ul>
+                                <p
+                                    style="color: white; font-size: 16px; margin-top: 15px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 4px;">
+                                    ⚠️ Comandos peligrosos - pueden borrar
+                                    estructura
+                                </p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3
+                                    style="color: white; margin-top: 0; font-size: 24px;">DCL
+                                    - Data Control Language</h3>
+                                <p
+                                    style="color: white; font-size: 18px; margin: 15px 0;">
+                                    <strong>Propósito:</strong> Controlar
+                                    permisos y accesos
+                                </p>
+                                <ul
+                                    style="color: white; font-size: 16px; line-height: 1.8; margin: 10px 0;">
+                                    <li><strong>GRANT:</strong> Otorgar permisos
+                                        a usuarios</li>
+                                    <li><strong>REVOKE:</strong> Quitar permisos
+                                        a usuarios</li>
+                                </ul>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 15px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- Dar permiso de lectura</span>
+<span class="code-line"><span class="code-tag">GRANT SELECT ON</span> productos </span>
+<span class="code-line"><span class="code-tag">TO</span> usuario_ventas;</span></code></pre>
+                                </div>
+                                <p
+                                    style="color: white; font-size: 16px; margin-top: 15px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 4px;">
+                                    🔒 Seguridad y control de acceso
+                                </p>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+                                <h3
+                                    style="color: white; margin-top: 0; font-size: 24px;">TCL
+                                    - Transaction Control Language</h3>
+                                <p
+                                    style="color: white; font-size: 18px; margin: 15px 0;">
+                                    <strong>Propósito:</strong> Gestionar
+                                    transacciones en la base de datos
+                                </p>
+                                <ul
+                                    style="color: white; font-size: 16px; line-height: 1.8; margin: 10px 0;">
+                                    <li><strong>BEGIN/START:</strong> Iniciar
+                                        transacción</li>
+                                    <li><strong>COMMIT:</strong> Confirmar
+                                        cambios</li>
+                                    <li><strong>ROLLBACK:</strong> Deshacer
+                                        cambios</li>
+                                    <li><strong>SAVEPOINT:</strong> Punto de
+                                        guardado</li>
+                                </ul>
+                                <p
+                                    style="color: white; font-size: 16px; margin-top: 15px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 4px;">
+                                    💾 Garantiza integridad de datos
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box" style="margin-top: 40px;">
+                        <h3 style="color: white; margin-top: 0;">Analogía: SQL
+                            como un sistema de archivos</h3>
+                        <div class="two-columns" style="margin-top: 15px;">
+                            <div>
+                                <p
+                                    style="color: white; font-size: 18px; line-height: 2; margin: 0;">
+                                    <strong>DML:</strong> Editar documentos
+                                    (Word, Excel)<br>
+                                    <strong>DDL:</strong> Crear/eliminar
+                                    carpetas y archivos
+                                </p>
+                            </div>
+                            <div>
+                                <p
+                                    style="color: white; font-size: 18px; line-height: 2; margin: 0;">
+                                    <strong>DCL:</strong> Permisos de Windows
+                                    (quién puede leer/escribir)<br>
+                                    <strong>TCL:</strong> CTRL+Z / Guardar
+                                    cambios
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">A5</div>
+                </div>
+            </div>
+
+            <!-- SLIDE A6: EJERCICIO INTEGRADOR - INTRODUCCIÓN -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Ejercicio Integrador A6</div>
+                    <h1>Gestión de Inventario y Ventas</h1>
+                </div>
+                <div class="content">
+                    <h2>Caso de negocio completo usando INSERT, UPDATE y
+                        DELETE</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">📋 Escenario
+                            del Ejercicio</h3>
+                        <p
+                            style="color: white; font-size: 20px; line-height: 1.8; margin: 15px 0;">
+                            Eres el administrador de la tienda tecnológica y
+                            debes realizar varias operaciones
+                            a lo largo de una semana de trabajo: agregar
+                            productos nuevos, actualizar inventario,
+                            procesar ventas, y eliminar productos
+                            descontinuados.
+                        </p>
+                    </div>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; border: none;">
+                                <h3 style="color: white; margin-top: 0;">🎯
+                                    Objetivos</h3>
+                                <ul
+                                    style="color: white; font-size: 18px; line-height: 1.8; margin: 10px 0;">
+                                    <li>Dominar INSERT para agregar datos</li>
+                                    <li>Usar UPDATE para modificar
+                                        registros</li>
+                                    <li>Aplicar DELETE de forma segura</li>
+                                    <li>Combinar operaciones DML</li>
+                                    <li>Trabajar con transacciones reales</li>
+                                </ul>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; margin-top: 20px;">
+                                <h3 style="color: white; margin-top: 0;">📅
+                                    Cronología</h3>
+                                <p
+                                    style="color: white; font-size: 18px; line-height: 2; margin: 10px 0;">
+                                    <strong>Lunes:</strong> Llegada de nuevos
+                                    productos<br>
+                                    <strong>Martes:</strong> Actualizar
+                                    precios<br>
+                                    <strong>Miércoles:</strong> Procesar
+                                    ventas<br>
+                                    <strong>Jueves:</strong> Gestionar
+                                    devoluciones<br>
+                                    <strong>Viernes:</strong> Limpiar productos
+                                    obsoletos
+                                </p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none;">
+                                <h3 style="color: white; margin-top: 0;">📊
+                                    Operaciones a Realizar</h3>
+                                <div
+                                    style="color: white; font-size: 16px; line-height: 1.8; margin: 10px 0;">
+                                    <p style="margin: 10px 0;"><strong>INSERT
+                                            (Slides A7-A8):</strong></p>
+                                    <ul style="margin: 5px 0 15px 20px;">
+                                        <li>Agregar 3 productos nuevos</li>
+                                        <li>Registrar 2 nuevos clientes</li>
+                                        <li>Crear un pedido completo</li>
+                                    </ul>
+
+                                    <p style="margin: 10px 0;"><strong>UPDATE
+                                            (Slides A9-A11):</strong></p>
+                                    <ul style="margin: 5px 0 15px 20px;">
+                                        <li>Actualizar precios (descuentos)</li>
+                                        <li>Modificar stock tras ventas</li>
+                                        <li>Cambiar estado de pedidos</li>
+                                    </ul>
+
+                                    <p style="margin: 10px 0;"><strong>DELETE
+                                            (Slides A12-A13):</strong></p>
+                                    <ul style="margin: 5px 0 15px 20px;">
+                                        <li>Eliminar productos
+                                            descontinuados</li>
+                                        <li>Borrar pedidos cancelados</li>
+                                        <li>Limpiar registros duplicados</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 40px;">
+                        <h3 style="margin-top: 0;">🔧 Herramientas que
+                            Usarás</h3>
+                        <div class="two-columns" style="margin-top: 15px;">
+                            <div>
+                                <ul
+                                    style="font-size: 18px; line-height: 1.8; margin: 0;">
+                                    <li>INSERT INTO ... VALUES</li>
+                                    <li>INSERT múltiple (varios registros)</li>
+                                    <li>UPDATE ... SET ... WHERE</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <ul
+                                    style="font-size: 18px; line-height: 1.8; margin: 0;">
+                                    <li>DELETE FROM ... WHERE</li>
+                                    <li>Subconsultas en UPDATE/DELETE</li>
+                                    <li>Validación con SELECT antes de
+                                        modificar</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">⚠️ Regla de Oro</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            <strong>SIEMPRE ejecuta un SELECT antes de hacer
+                                UPDATE o DELETE</strong><br>
+                            Esto te permite verificar qué registros vas a
+                            modificar o eliminar antes de hacerlo.
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">A6</div>
+                </div>
+            </div>
+
+            <!-- SLIDE A7: LUNES - LLEGADA DE PRODUCTOS (INSERT BÁSICO) -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Ejercicio Integrador A7</div>
+                    <h1>Lunes: Llegada de Nuevos Productos</h1>
+                </div>
+                <div class="content">
+                    <h2>INSERT - Agregar productos al inventario</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">📦
+                            Situación</h3>
+                        <p
+                            style="color: white; font-size: 20px; line-height: 1.8; margin: 15px 0;">
+                            Llegó un nuevo cargamento de productos. Debes
+                            registrarlos en el sistema antes de
+                            poder venderlos. Tienes 3 productos nuevos de
+                            diferentes categorías.
+                        </p>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Paso 1: Insertar producto de
+                            Gaming</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Producto:</strong> Teclado Mecánico Razer
+                            BlackWidow V4
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Descripción: Teclado mecánico RGB con switches
+                                verdes</li>
+                            <li>Precio: 149990</li>
+                            <li>Stock: 15</li>
+                            <li>Categoría: Gaming (id = 2)</li>
+                            <li>Proveedor: TechDistribuidora (id = 2)</li>
+                        </ul>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Pistas:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Tabla: <code>productos</code></li>
+                            <li>No incluyas <code>id</code>
+                                (autoincremental)</li>
+                            <li>No incluyas <code>activo</code> (por defecto es
+                                TRUE)</li>
+                            <li>Sintaxis: <code>INSERT INTO productos (nombre,
+                                    descripcion, precio, stock, categoria_id,
+                                    proveedor_id) VALUES (...)</code></li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Paso 2: Insertar producto de
+                            Audio</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Producto:</strong> Audífonos Sony WH-CH720N
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Descripción: Audífonos inalámbricos con
+                                cancelación de ruido</li>
+                            <li>Precio: 129990</li>
+                            <li>Stock: 25</li>
+                            <li>Categoría: Audio y Video (id = 4)</li>
+                            <li>Proveedor: Audio Visual Import (id = 4)</li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Paso 3: Insertar producto de
+                            Smartphones</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Producto:</strong> Samsung Galaxy A54 5G
+                            128GB
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Descripción: Smartphone 5G con pantalla AMOLED
+                                6.4"</li>
+                            <li>Precio: 399990</li>
+                            <li>Stock: 20</li>
+                            <li>Categoría: Smartphones y Tablets (id = 3)</li>
+                            <li>Proveedor: MobileTech (id = 3)</li>
+                        </ul>
+                    </div>
+
+                    <div class="note-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">💡 Verificación</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            Después de insertar los 3 productos, verifica que se
+                            agregaron correctamente:<br>
+                            <code>SELECT * FROM productos ORDER BY id DESC LIMIT
+                                3;</code>
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">A7</div>
+                </div>
+            </div>
+
+            <!-- SLIDE A8: LUNES - REGISTRAR CLIENTES (INSERT MÚLTIPLE) -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Ejercicio Integrador A8</div>
+                    <h1>Lunes: Registro de Nuevos Clientes</h1>
+                </div>
+                <div class="content">
+                    <h2>INSERT múltiple - Agregar varios registros a la vez</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">👥
+                            Situación</h3>
+                        <p
+                            style="color: white; font-size: 20px; line-height: 1.8; margin: 15px 0;">
+                            Dos nuevos clientes se registraron en tu tienda
+                            online. En lugar de hacer 2 INSERT separados,
+                            puedes insertar ambos registros en una sola
+                            operación (más eficiente).
+                        </p>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Paso 1: Insertar 2 clientes
+                            simultáneamente</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Cliente 1:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Nombre: Patricia</li>
+                            <li>Apellido: Fernández</li>
+                            <li>Email: pfernandez@outlook.com</li>
+                            <li>Teléfono: +56987654321</li>
+                            <li>Dirección: Av. Libertador Bernardo O'Higgins
+                                5678</li>
+                            <li>Ciudad: Santiago</li>
+                            <li>RUT: 19876543-2</li>
+                        </ul>
+
+                        <p style="font-size: 18px; margin: 20px 0 10px 0;">
+                            <strong>Cliente 2:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Nombre: Ricardo</li>
+                            <li>Apellido: Lagos</li>
+                            <li>Email: rlagos@gmail.com</li>
+                            <li>Teléfono: +56976543210</li>
+                            <li>Dirección: Américo Vespucio 999</li>
+                            <li>Ciudad: Las Condes</li>
+                            <li>RUT: 17654321-9</li>
+                        </ul>
+
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Pistas:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Sintaxis INSERT múltiple:</li>
+                        </ul>
+                        <div class="code-block" style="margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-tag">INSERT INTO</span> clientes (nombre, apellido, email, ...)</span>
+<span class="code-line"><span class="code-tag">VALUES</span> </span>
+<span class="code-line">    (<span class="code-value">'Patricia'</span>, <span class="code-value">'Fernández'</span>, <span class="code-value">'pfernandez@outlook.com'</span>, ...),</span>
+<span class="code-line">    (<span class="code-value">'Ricardo'</span>, <span class="code-value">'Lagos'</span>, <span class="code-value">'rlagos@gmail.com'</span>, ...);</span></code></pre>
+                        </div>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Separa cada registro con coma</li>
+                            <li>El último registro NO lleva coma</li>
+                            <li>Termina con punto y coma (;)</li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Paso 2: Crear pedido para
+                            Patricia</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Patricia quiere comprar
+                            el teclado Razer que acabas de agregar
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Datos del pedido:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Cliente: Patricia Fernández (busca su id con
+                                SELECT)</li>
+                            <li>Empleado ID: 1</li>
+                            <li>Fecha pedido: Fecha actual (CURRENT_DATE)</li>
+                            <li>Estado: PENDIENTE</li>
+                            <li>Método de pago: TARJETA_CREDITO</li>
+                            <li>Total: 149990</li>
+                        </ul>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Pistas:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Primero busca el ID de Patricia: <code>SELECT id
+                                    FROM clientes WHERE email =
+                                    'pfernandez@outlook.com';</code></li>
+                            <li>Tabla: <code>pedidos</code></li>
+                            <li>Para la fecha usa: <code>CURRENT_DATE</code>
+                                (sin comillas)</li>
+                        </ul>
+                    </div>
+
+                    <div class="note-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">💡 Ventaja del INSERT
+                            múltiple</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            Insertar múltiples registros en una sola operación
+                            es <strong>más rápido</strong> y
+                            <strong>más eficiente</strong> que hacer varios
+                            INSERT individuales.
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">A8</div>
+                </div>
+            </div>
+
+            <!-- SLIDE A9: MARTES - ACTUALIZAR PRECIOS (UPDATE BÁSICO) -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Ejercicio Integrador A9</div>
+                    <h1>Martes: Actualización de Precios</h1>
+                </div>
+                <div class="content">
+                    <h2>UPDATE - Modificar precios con descuentos</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">💰
+                            Situación</h3>
+                        <p
+                            style="color: white; font-size: 20px; line-height: 1.8; margin: 15px 0;">
+                            Es martes y tu jefe decidió hacer una campaña de
+                            descuentos. Debes actualizar los precios
+                            de varios productos según diferentes criterios.
+                        </p>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Paso 1: Descuento del 15% en
+                            productos de Gaming</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Aplicar 15% de descuento
+                            a TODOS los productos de la categoría Gaming
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Antes de actualizar, verifica qué productos
+                                se afectarán:</strong>
+                        </p>
+                        <div class="code-block" style="margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-comment">-- PASO 1: Ver productos que se actualizarán</span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, precio, precio * 0.85 <span class="code-tag">AS</span> precio_nuevo</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> categoria_id = 2;</span></code></pre>
+                        </div>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Pistas para el UPDATE:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Sintaxis: <code>UPDATE productos SET precio =
+                                    precio * 0.85 WHERE categoria_id =
+                                    2;</code></li>
+                            <li>El nuevo precio es el 85% del precio actual
+                                (100% - 15%)</li>
+                            <li>El WHERE es FUNDAMENTAL (sin él actualizarías
+                                TODOS los productos)</li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Paso 2: Aumentar precio de
+                            productos con stock bajo</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Aumentar 10% el precio de
+                            productos con stock menor a 10 unidades
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Primero verifica cuáles son:</strong>
+                        </p>
+                        <div class="code-block" style="margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-tag">SELECT</span> nombre, precio, stock, precio * 1.10 <span class="code-tag">AS</span> precio_nuevo</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> stock < 10;</span></code></pre>
+                        </div>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Pistas:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>El nuevo precio es el 110% del precio
+                                actual</li>
+                            <li>Condición: <code>WHERE stock < 10</code></li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Paso 3: Actualizar precio
+                            específico</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> El proveedor te notificó
+                            que el precio del producto
+                            "Samsung Galaxy A54 5G 128GB"
+                            debe cambiar a 379990
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Pistas:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Usa el nombre del producto en el WHERE con LIKE
+                                o =</li>
+                            <li><code>WHERE nombre =
+                                    'Samsung Galaxy A54 5G 128GB'</code></li>
+                            <li>O mejor aún, si sabes el ID: <code>WHERE id =
+                                    ...</code></li>
+                        </ul>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">⚠️ CRÍTICO: Siempre usa WHERE
+                            en UPDATE</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            Si olvidas el WHERE, actualizarás TODOS los
+                            registros de la tabla.<br>
+                            <strong>Regla:</strong> Primero SELECT, luego UPDATE
+                            (usa la misma condición WHERE)
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">A9</div>
+                </div>
+            </div>
+
+            <!-- SLIDE A10: MARTES - ACTUALIZAR STOCK (UPDATE CON CÁLCULOS) -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Ejercicio Integrador A10</div>
+                    <h1>Martes: Actualización de Stock</h1>
+                </div>
+                <div class="content">
+                    <h2>UPDATE - Modificar inventario tras ventas</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">📊
+                            Situación</h3>
+                        <p
+                            style="color: white; font-size: 20px; line-height: 1.8; margin: 15px 0;">
+                            Durante el día se vendieron varios productos. Debes
+                            actualizar el stock en el sistema
+                            para reflejar las ventas realizadas y también
+                            recibiste reposición de algunos productos.
+                        </p>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Paso 1: Reducir stock por
+                            venta (Mouse Logitech)</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Se vendieron 5 unidades
+                            del Mouse Logitech G502. Debes reducir el stock.
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Primero verifica el stock actual:</strong>
+                        </p>
+                        <div class="code-block" style="margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-tag">SELECT</span> nombre, stock, stock - 5 <span class="code-tag">AS</span> stock_nuevo</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'%logitech g502%'</span>;</span></code></pre>
+                        </div>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Pistas para el UPDATE:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Sintaxis: <code>UPDATE productos SET stock =
+                                    stock - 5 WHERE ...</code></li>
+                            <li>Usa el operador <code>-</code> para restar del
+                                stock actual</li>
+                            <li>Asegúrate de filtrar por el producto
+                                correcto</li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Paso 2: Aumentar stock por
+                            reposición (MacBook Air M2)</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Llegaron 10 unidades
+                            adicionales del MacBook Air M2. Aumenta el stock.
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Primero verifica:</strong>
+                        </p>
+                        <div class="code-block" style="margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-tag">SELECT</span> nombre, stock, stock + 10 <span class="code-tag">AS</span> stock_nuevo</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'%macbook air m2%'</span>;</span></code></pre>
+                        </div>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Pistas:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Usa el operador <code>+</code> para sumar al
+                                stock actual</li>
+                            <li><code>SET stock = stock + 10</code></li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Paso 3: Ajuste masivo de
+                            stock (categoría completa)</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Por inventario físico,
+                            descubriste que todos los productos de Audio y Video
+                            tienen 2 unidades menos de lo registrado. Ajusta el
+                            stock.
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Primero verifica cuántos productos se
+                                afectarán:</strong>
+                        </p>
+                        <div class="code-block" style="margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-tag">SELECT</span> nombre, stock, stock - 2 <span class="code-tag">AS</span> stock_ajustado</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> categoria_id = 4;</span></code></pre>
+                        </div>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Pistas:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Actualiza TODOS los productos de la categoría
+                                Audio y Video (id = 4)</li>
+                            <li>Reduce el stock en 2 unidades</li>
+                            <li>Verifica que ningún producto quede con stock
+                                negativo</li>
+                        </ul>
+                    </div>
+
+                    <div class="note-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">💡 Verificación Final</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            Después de todas las actualizaciones, verifica que
+                            no haya productos con stock negativo:<br>
+                            <code>SELECT nombre, stock FROM productos WHERE
+                                stock < 0;</code><br>
+                            (Esta consulta debería devolver 0 registros)
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">A10</div>
+                </div>
+            </div>
+
+            <!-- SLIDE A11: MIÉRCOLES - ACTUALIZAR ESTADOS (UPDATE AVANZADO) -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Ejercicio Integrador A11</div>
+                    <h1>Miércoles: Gestión de Pedidos</h1>
+                </div>
+                <div class="content">
+                    <h2>UPDATE - Cambiar estados y datos relacionados</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">📦
+                            Situación</h3>
+                        <p
+                            style="color: white; font-size: 20px; line-height: 1.8; margin: 15px 0;">
+                            Los pedidos van avanzando en su proceso: algunos se
+                            procesaron, otros se enviaron,
+                            y algunos fueron entregados. También hay clientes
+                            que cambiaron sus datos de contacto.
+                        </p>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Paso 1: Procesar pedidos
+                            pendientes</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Cambiar el estado de
+                            TODOS los pedidos PENDIENTES a PROCESANDO
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Primero verifica cuántos pedidos se
+                                afectarán:</strong>
+                        </p>
+                        <div class="code-block" style="margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-tag">SELECT</span> id, cliente_id, estado, total</span>
+<span class="code-line"><span class="code-tag">FROM</span> pedidos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> estado = <span class="code-value">'PENDIENTE'</span>;</span></code></pre>
+                        </div>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Pistas para el UPDATE:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Sintaxis: <code>UPDATE pedidos SET estado =
+                                    'PROCESANDO' WHERE estado =
+                                    'PENDIENTE';</code></li>
+                            <li>Esto cambiará TODOS los pedidos pendientes a
+                                procesando</li>
+                            <li>PostgreSQL te dirá cuántos registros se
+                                actualizaron: <code>UPDATE X</code></li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Paso 2: Marcar pedidos como
+                            enviados</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Los pedidos con ID 1, 2 y
+                            3 ya fueron enviados. Actualiza su estado.
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Primero verifica estos pedidos:</strong>
+                        </p>
+                        <div class="code-block" style="margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-tag">SELECT</span> id, cliente_id, estado</span>
+<span class="code-line"><span class="code-tag">FROM</span> pedidos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> id <span class="code-tag">IN</span> (1, 2, 3);</span></code></pre>
+                        </div>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Pistas:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Usa el operador <code>IN</code> para actualizar
+                                múltiples IDs</li>
+                            <li><code>UPDATE pedidos SET estado = 'ENVIADO'
+                                    WHERE id IN (1, 2, 3);</code></li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Paso 3: Actualizar datos del
+                            cliente</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Patricia Fernández cambió
+                            de teléfono y dirección
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Nuevos datos:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Nuevo teléfono: +56912312312</li>
+                            <li>Nueva dirección: Las Tranqueras 456</li>
+                        </ul>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Pistas:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Puedes actualizar múltiples columnas en un solo
+                                UPDATE</li>
+                            <li>Sintaxis: <code>UPDATE clientes SET telefono =
+                                    '...', direccion = '...' WHERE email =
+                                    'pfernandez@outlook.com';</code></li>
+                            <li>Separa cada campo con coma</li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Paso 4: UPDATE con
+                            subconsulta</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Marcar como ENTREGADO
+                            todos los pedidos de clientes de Santiago
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Pistas:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Necesitas una subconsulta para obtener los IDs
+                                de clientes de Santiago</li>
+                            <li>Estructura:</li>
+                        </ul>
+                        <div class="code-block" style="margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-tag">UPDATE</span> pedidos </span>
+<span class="code-line"><span class="code-tag">SET</span> estado = <span class="code-value">'ENTREGADO'</span></span>
+<span class="code-line"><span class="code-tag">WHERE</span> cliente_id <span class="code-tag">IN</span> (</span>
+<span class="code-line">    <span class="code-tag">SELECT</span> id </span>
+<span class="code-line">    <span class="code-tag">FROM</span> clientes </span>
+<span class="code-line">    <span class="code-tag">WHERE</span> ciudad = <span class="code-value">'Santiago'</span></span>
+<span class="code-line">);</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">⚠️ Importante</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            Cuando actualizas múltiples columnas, asegúrate de
+                            separar cada asignación con coma:<br>
+                            <code>SET columna1 = valor1, columna2 = valor2,
+                                columna3 = valor3</code>
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">A11</div>
+                </div>
+            </div>
+
+            <!-- SLIDE A12: JUEVES - ELIMINAR REGISTROS (DELETE BÁSICO) -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Ejercicio Integrador A12</div>
+                    <h1>Jueves: Limpieza de Datos</h1>
+                </div>
+                <div class="content">
+                    <h2>DELETE - Eliminar registros de forma segura</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">🗑️
+                            Situación</h3>
+                        <p
+                            style="color: white; font-size: 20px; line-height: 1.8; margin: 15px 0;">
+                            Es jueves y toca hacer limpieza en la base de datos:
+                            eliminar productos descontinuados,
+                            pedidos cancelados antiguos, y corregir datos
+                            duplicados.
+                        </p>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Paso 1: Eliminar producto
+                            descontinuado</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> El producto
+                            "Teclado Mecánico Razer BlackWidow V4" fue
+                            descontinuado
+                            por el proveedor y ya no tiene stock. Debes
+                            eliminarlo del catálogo.
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>PASO 1: Verificar que NO tenga pedidos
+                                asociados:</strong>
+                        </p>
+                        <div class="code-block" style="margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-comment">-- Buscar el ID del producto</span>
+<span class="code-line"><span class="code-tag">SELECT</span> id, nombre, stock </span>
+<span class="code-line"><span class="code-tag">FROM</span> productos </span>
+<span class="code-line"><span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'%razer blackwidow%'</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Verificar si tiene pedidos</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> detalle_pedido </span>
+<span class="code-line"><span class="code-tag">WHERE</span> producto_id = <span class="code-comment">-- (ID que encontraste)</span>;</span></code></pre>
+                        </div>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>PASO 2: Si NO tiene pedidos,
+                                eliminarlo:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Sintaxis: <code>DELETE FROM productos WHERE
+                                    nombre ILIKE
+                                    '%razer blackwidow%';</code></li>
+                            <li>O mejor con ID: <code>DELETE FROM productos
+                                    WHERE id = ...;</code></li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Paso 2: Eliminar pedidos
+                            cancelados antiguos</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Eliminar pedidos con
+                            estado CANCELADO que tengan más de 6 meses
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Primero verifica cuáles son:</strong>
+                        </p>
+                        <div class="code-block" style="margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-tag">SELECT</span> id, cliente_id, fecha_pedido, estado</span>
+<span class="code-line"><span class="code-tag">FROM</span> pedidos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> estado = <span class="code-value">'CANCELADO'</span></span>
+<span class="code-line">  <span class="code-tag">AND</span> fecha_pedido < <span class="code-tag">CURRENT_DATE</span> - <span class="code-tag">INTERVAL</span> <span class="code-value">'6 months'</span>;</span></code></pre>
+                        </div>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Pistas para el DELETE:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Usa la MISMA condición WHERE del SELECT</li>
+                            <li><code>DELETE FROM pedidos WHERE estado =
+                                    'CANCELADO' AND fecha_pedido < CURRENT_DATE
+                                    - INTERVAL '6 months';</code></li>
+                            <li>⚠️ ANTES de ejecutar el DELETE, asegúrate de
+                                eliminar los detalles de esos pedidos</li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Paso 3: Eliminar detalles de
+                            pedidos cancelados</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Primero eliminar los
+                            detalles de los pedidos cancelados
+                            (para respetar la integridad referencial)
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Pistas:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Usa una subconsulta para obtener los IDs de
+                                pedidos cancelados:</li>
+                        </ul>
+                        <div class="code-block" style="margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-tag">DELETE FROM</span> detalle_pedido</span>
+<span class="code-line"><span class="code-tag">WHERE</span> pedido_id <span class="code-tag">IN</span> (</span>
+<span class="code-line">    <span class="code-tag">SELECT</span> id </span>
+<span class="code-line">    <span class="code-tag">FROM</span> pedidos </span>
+<span class="code-line">    <span class="code-tag">WHERE</span> estado = <span class="code-value">'CANCELADO'</span></span>
+<span class="code-line">      <span class="code-tag">AND</span> fecha_pedido < <span class="code-tag">CURRENT_DATE</span> - <span class="code-tag">INTERVAL</span> <span class="code-value">'6 months'</span></span>
+<span class="code-line">);</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">🔴 PELIGRO: DELETE sin
+                            WHERE</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            <strong>NUNCA ejecutes:</strong> <code>DELETE FROM
+                                tabla;</code> (sin WHERE)<br>
+                            Esto elimina TODOS los registros de la
+                            tabla.<br><br>
+                            <strong>Regla de oro:</strong> Si el SELECT devuelve
+                            lo que quieres eliminar,
+                            entonces el DELETE es seguro.
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">A12</div>
+                </div>
+            </div>
+
+            <!-- SLIDE A15: TRUNCATE vs DELETE vs DROP -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Conceptos Avanzados A15</div>
+                    <h1>TRUNCATE vs DELETE vs DROP</h1>
+                </div>
+                <div class="content">
+                    <h2>Tres formas de eliminar datos - ¿Cuál usar?</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">🎯 La
+                            Diferencia Clave</h3>
+                        <p
+                            style="color: white; font-size: 20px; line-height: 1.8; margin: 15px 0;">
+                            <strong>DELETE</strong> elimina registros
+                            (filas)<br>
+                            <strong>TRUNCATE</strong> vacía la tabla completa
+                            (más rápido que DELETE)<br>
+                            <strong>DROP</strong> elimina la tabla completa
+                            (estructura + datos)
+                        </p>
+                    </div>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3
+                                    style="color: white; margin-top: 0;">DELETE</h3>
+                                <p
+                                    style="color: white; font-size: 18px; margin: 10px 0;">
+                                    <strong>Qué hace:</strong> Elimina filas
+                                    específicas
+                                </p>
+                                <ul
+                                    style="color: white; font-size: 16px; line-height: 1.8; margin: 10px 0;">
+                                    <li>Usa WHERE para filtrar</li>
+                                    <li>Se puede hacer ROLLBACK</li>
+                                    <li>Dispara triggers</li>
+                                    <li>MÁS LENTO (fila por fila)</li>
+                                    <li>NO resetea autoincremental</li>
+                                </ul>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-tag">DELETE FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> stock = 0;</span></code></pre>
+                                </div>
+                                <p
+                                    style="color: white; font-size: 16px; margin-top: 10px; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 4px;">
+                                    ✅ Usa cuando: Eliminas registros específicos
+                                </p>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+                                <h3
+                                    style="color: white; margin-top: 0;">DROP</h3>
+                                <p
+                                    style="color: white; font-size: 18px; margin: 10px 0;">
+                                    <strong>Qué hace:</strong> Elimina TODA la
+                                    tabla
+                                </p>
+                                <ul
+                                    style="color: white; font-size: 16px; line-height: 1.8; margin: 10px 0;">
+                                    <li>Borra estructura + datos</li>
+                                    <li>NO se puede deshacer fácilmente</li>
+                                    <li>Muy rápido</li>
+                                    <li>La tabla deja de existir</li>
+                                    <li>Peligroso si hay FK</li>
+                                </ul>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-tag">DROP TABLE</span> productos;</span></code></pre>
+                                </div>
+                                <p
+                                    style="color: white; font-size: 16px; margin-top: 10px; background: rgba(255,0,0,0.3); padding: 8px; border-radius: 4px;">
+                                    ⚠️ Usa cuando: Eliminas una tabla completa
+                                </p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none;">
+                                <h3
+                                    style="color: white; margin-top: 0;">TRUNCATE</h3>
+                                <p
+                                    style="color: white; font-size: 18px; margin: 10px 0;">
+                                    <strong>Qué hace:</strong> Vacía la tabla
+                                    (mantiene estructura)
+                                </p>
+                                <ul
+                                    style="color: white; font-size: 16px; line-height: 1.8; margin: 10px 0;">
+                                    <li>NO usa WHERE (todo o nada)</li>
+                                    <li>MÁS RÁPIDO que DELETE</li>
+                                    <li>Resetea autoincremental</li>
+                                    <li>NO dispara triggers</li>
+                                    <li>Difícil hacer ROLLBACK</li>
+                                    <li>Mantiene la estructura</li>
+                                </ul>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-tag">TRUNCATE TABLE</span> productos;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Con CASCADE (elimina en tablas relacionadas)</span></span>
+<span class="code-line"><span class="code-tag">TRUNCATE TABLE</span> productos <span class="code-tag">CASCADE</span>;</span></code></pre>
+                                </div>
+                                <p
+                                    style="color: white; font-size: 16px; margin-top: 10px; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 4px;">
+                                    ✅ Usa cuando: Vacías tabla de
+                                    prueba/temporal
+                                </p>
+                            </div>
+
+                            <div class="success-box" style="margin-top: 20px;">
+                                <h3 style="margin-top: 0;">📊 Comparación de
+                                    Velocidad</h3>
+                                <p
+                                    style="font-size: 18px; margin: 10px 0; line-height: 1.8;">
+                                    Para vaciar una tabla con 1 millón de
+                                    registros:<br>
+                                    <strong>DELETE:</strong> 2-5 minutos
+                                    ⏱️⏱️⏱️<br>
+                                    <strong>TRUNCATE:</strong> 1-2 segundos
+                                    ⚡<br>
+                                    <strong>DROP:</strong> < 1 segundo ⚡⚡
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 40px;">
+                        <h3 style="margin-top: 0;">Ejercicio Práctico:
+                            Experimenta con los 3 comandos</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Paso 1:</strong> Crea una tabla de prueba
+                            con datos
+                        </p>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-comment">-- Crear tabla temporal</span>
+<span class="code-line"><span class="code-tag">CREATE TABLE</span> productos_test <span class="code-tag">AS</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> productos;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Verificar cuántos registros tiene</span></span>
+<span class="code-line"><span class="code-tag">SELECT COUNT</span>(*) <span class="code-tag">FROM</span> productos_test;</span></code></pre>
+                        </div>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Paso 2:</strong> Prueba DELETE (eliminar
+                            algunos registros)
+                        </p>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-tag">DELETE FROM</span> productos_test <span class="code-tag">WHERE</span> stock = 0;</span>
+<span class="code-line"><span class="code-tag">SELECT COUNT</span>(*) <span class="code-tag">FROM</span> productos_test; <span class="code-comment">-- Verás menos registros</span></span></code></pre>
+                        </div>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Paso 3:</strong> Prueba TRUNCATE (vaciar
+                            tabla)
+                        </p>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-tag">TRUNCATE TABLE</span> productos_test;</span>
+<span class="code-line"><span class="code-tag">SELECT COUNT</span>(*) <span class="code-tag">FROM</span> productos_test; <span class="code-comment">-- Verás 0 registros</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> productos_test; <span class="code-comment">-- La tabla existe pero vacía</span></span></code></pre>
+                        </div>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Paso 4:</strong> Prueba DROP (eliminar
+                            tabla)
+                        </p>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-tag">DROP TABLE</span> productos_test;</span>
+<span class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> productos_test; <span class="code-comment">-- ERROR: la tabla no existe</span></span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">🔴 Precaución Extrema</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            <strong>NUNCA ejecutes TRUNCATE o DROP en tablas de
+                                producción sin backup.</strong><br>
+                            Estos comandos son casi irreversibles. Siempre usa
+                            DELETE con WHERE en producción,<br>
+                            y guarda TRUNCATE/DROP solo para tablas temporales o
+                            de desarrollo.
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">A15</div>
+                </div>
+            </div>
+
+            <!-- SLIDE A16: INTEGRIDAD REFERENCIAL -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Conceptos Avanzados A16</div>
+                    <h1>Integridad Referencial</h1>
+                </div>
+                <div class="content">
+                    <h2>CASCADE, RESTRICT y SET NULL</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">🔗 ¿Qué es la
+                            Integridad Referencial?</h3>
+                        <p
+                            style="color: white; font-size: 20px; line-height: 1.8; margin: 15px 0;">
+                            Son reglas que garantizan que las relaciones entre
+                            tablas (Foreign Keys) se mantengan consistentes.
+                            Define qué pasa cuando intentas eliminar o
+                            actualizar un registro que está siendo referenciado.
+                        </p>
+                    </div>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3
+                                    style="color: white; margin-top: 0;">CASCADE</h3>
+                                <p
+                                    style="color: white; font-size: 18px; margin: 10px 0;">
+                                    <strong>Efecto en cadena:</strong> Si
+                                    eliminas/actualizas el padre,
+                                    también elimina/actualiza los hijos
+                                    automáticamente
+                                </p>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 15px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- Ejemplo de definición</span>
+<span class="code-line"><span class="code-tag">ALTER TABLE</span> productos</span>
+<span class="code-line"><span class="code-tag">ADD CONSTRAINT</span> fk_categoria</span>
+<span class="code-line"><span class="code-tag">FOREIGN KEY</span> (categoria_id)</span>
+<span class="code-line"><span class="code-tag">REFERENCES</span> categorias(id)</span>
+<span class="code-line"><span class="code-tag">ON DELETE CASCADE</span>;</span></code></pre>
+                                </div>
+                                <p
+                                    style="color: white; font-size: 16px; margin-top: 15px; line-height: 1.6;">
+                                    <strong>Ejemplo:</strong> Si eliminas la
+                                    categoría "Gaming",
+                                    se eliminan TODOS los productos de esa
+                                    categoría automáticamente.
+                                </p>
+                                <p
+                                    style="color: white; font-size: 16px; margin-top: 10px; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 4px;">
+                                    ⚠️ Peligroso: Puede eliminar muchos datos
+                                    sin darte cuenta
+                                </p>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; border: none;">
+                                <h3 style="color: white; margin-top: 0;">SET
+                                    NULL</h3>
+                                <p
+                                    style="color: white; font-size: 18px; margin: 10px 0;">
+                                    <strong>Poner en NULL:</strong> Si eliminas
+                                    el padre,
+                                    la FK de los hijos se pone en NULL
+                                </p>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 15px;">
+                                    <pre><code class="code-line"><span class="code-tag">ALTER TABLE</span> productos</span>
+<span class="code-line"><span class="code-tag">ADD CONSTRAINT</span> fk_proveedor</span>
+<span class="code-line"><span class="code-tag">FOREIGN KEY</span> (proveedor_id)</span>
+<span class="code-line"><span class="code-tag">REFERENCES</span> proveedores(id)</span>
+<span class="code-line"><span class="code-tag">ON DELETE SET NULL</span>;</span></code></pre>
+                                </div>
+                                <p
+                                    style="color: white; font-size: 16px; margin-top: 15px; line-height: 1.6;">
+                                    <strong>Ejemplo:</strong> Si eliminas un
+                                    proveedor,
+                                    los productos quedan sin proveedor
+                                    (proveedor_id = NULL).
+                                </p>
+                                <p
+                                    style="color: white; font-size: 16px; margin-top: 10px; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 4px;">
+                                    ✅ Útil cuando la relación es opcional
+                                </p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3
+                                    style="color: white; margin-top: 0;">RESTRICT
+                                    (por defecto)</h3>
+                                <p
+                                    style="color: white; font-size: 18px; margin: 10px 0;">
+                                    <strong>Bloquear eliminación:</strong> NO
+                                    permite eliminar el padre
+                                    si tiene hijos. Da ERROR.
+                                </p>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 15px;">
+                                    <pre><code class="code-line"><span class="code-tag">ALTER TABLE</span> pedidos</span>
+<span class="code-line"><span class="code-tag">ADD CONSTRAINT</span> fk_cliente</span>
+<span class="code-line"><span class="code-tag">FOREIGN KEY</span> (cliente_id)</span>
+<span class="code-line"><span class="code-tag">REFERENCES</span> clientes(id)</span>
+<span class="code-line"><span class="code-tag">ON DELETE RESTRICT</span>;</span></code></pre>
+                                </div>
+                                <p
+                                    style="color: white; font-size: 16px; margin-top: 15px; line-height: 1.6;">
+                                    <strong>Ejemplo:</strong> NO puedes eliminar
+                                    un cliente
+                                    si tiene pedidos. Primero debes eliminar sus
+                                    pedidos.
+                                </p>
+                                <p
+                                    style="color: white; font-size: 16px; margin-top: 10px; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 4px;">
+                                    ✅ Más seguro: Evita eliminaciones
+                                    accidentales
+                                </p>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; border: none;">
+                                <h3 style="color: white; margin-top: 0;">NO
+                                    ACTION</h3>
+                                <p
+                                    style="color: white; font-size: 18px; margin: 10px 0;">
+                                    Similar a RESTRICT pero verifica al FINAL de
+                                    la transacción
+                                </p>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 15px;">
+                                    <pre><code class="code-line"><span class="code-tag">ON DELETE NO ACTION</span></span></code></pre>
+                                </div>
+                                <p
+                                    style="color: white; font-size: 16px; margin-top: 15px; line-height: 1.6;">
+                                    <strong>Diferencia:</strong> RESTRICT
+                                    verifica inmediatamente,
+                                    NO ACTION al final de la transacción.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 40px;">
+                        <h3 style="margin-top: 0;">Ejercicio Práctico: Probar
+                            diferentes comportamientos</h3>
+
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Situación 1:</strong> Intentar eliminar una
+                            categoría con productos (RESTRICT)
+                        </p>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-comment">-- Ver cuántos productos tiene la categoría Gaming</span>
+<span class="code-line"><span class="code-tag">SELECT COUNT</span>(*) <span class="code-tag">FROM</span> productos <span class="code-tag">WHERE</span> categoria_id = 2;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Intentar eliminar la categoría (dará ERROR)</span></span>
+<span class="code-line"><span class="code-tag">DELETE FROM</span> categorias <span class="code-tag">WHERE</span> id = 2;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- ERROR: update or delete on table "categorias" violates</span></span>
+<span class="code-line"><span class="code-comment">-- foreign key constraint on table "productos"</span></span></code></pre>
+                        </div>
+
+                        <p style="font-size: 18px; margin: 20px 0 15px 0;">
+                            <strong>Situación 2:</strong> Proceso correcto
+                            (eliminar hijos primero)
+                        </p>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-comment">-- 1. Primero eliminar productos de esa categoría</span>
+<span class="code-line"><span class="code-tag">DELETE FROM</span> productos <span class="code-tag">WHERE</span> categoria_id = 2;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- 2. Ahora sí puedes eliminar la categoría</span></span>
+<span class="code-line"><span class="code-tag">DELETE FROM</span> categorias <span class="code-tag">WHERE</span> id = 2;</span></code></pre>
+                        </div>
+
+                        <p style="font-size: 18px; margin: 20px 0 15px 0;">
+                            <strong>Situación 3:</strong> Ver las restricciones
+                            de una tabla
+                        </p>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-comment">-- Ver todas las FK de la tabla productos</span>
+<span class="code-line"><span class="code-tag">SELECT</span></span>
+<span class="code-line">    conname <span class="code-tag">AS</span> constraint_name,</span>
+<span class="code-line">    conrelid::regclass <span class="code-tag">AS</span> table_name,</span>
+<span class="code-line">    confrelid::regclass <span class="code-tag">AS</span> foreign_table</span>
+<span class="code-line"><span class="code-tag">FROM</span> pg_constraint</span>
+<span class="code-line"><span class="code-tag">WHERE</span> conrelid = <span class="code-value">'productos'</span>::regclass</span>
+<span class="code-line">  <span class="code-tag">AND</span> contype = <span class="code-value">'f'</span>;</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="note-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">💡 Cuándo usar cada uno</h3>
+                        <p
+                            style="font-size: 18px; margin: 10px 0 0 0; line-height: 1.8;">
+                            <strong>CASCADE:</strong> Logs, auditorías (eliminar
+                            en cascada está bien)<br>
+                            <strong>RESTRICT:</strong> Datos críticos (clientes,
+                            pedidos - evitar borrados accidentales)<br>
+                            <strong>SET NULL:</strong> Relaciones opcionales
+                            (proveedor, empleado responsable)<br>
+                            <strong>NO ACTION:</strong> Similar a RESTRICT,
+                            preferir RESTRICT por claridad
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">A16</div>
+                </div>
+            </div>
+
+            <!-- SLIDE A17: TRANSACCIONES BÁSICAS -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Conceptos Avanzados A17</div>
+                    <h1>Transacciones Básicas</h1>
+                </div>
+                <div class="content">
+                    <h2>BEGIN, COMMIT y ROLLBACK</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">💾 ¿Qué es una
+                            Transacción?</h3>
+                        <p
+                            style="color: white; font-size: 20px; line-height: 1.8; margin: 15px 0;">
+                            Una transacción es un <strong>conjunto de
+                                operaciones SQL que se ejecutan como una
+                                unidad</strong>.
+                            O se ejecutan TODAS correctamente, o NO se ejecuta
+                            NINGUNA. Es el mecanismo de seguridad más
+                            importante en bases de datos.
+                        </p>
+                    </div>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; border: none;">
+                                <h3 style="color: white; margin-top: 0;">Los 3
+                                    Comandos Principales</h3>
+                                <div
+                                    style="color: white; font-size: 18px; margin: 15px 0;">
+                                    <p style="margin: 15px 0;"><strong>1. BEGIN
+                                            (o START TRANSACTION)</strong></p>
+                                    <p
+                                        style="font-size: 16px; margin: 5px 0 15px 20px;">
+                                        Inicia una transacción. Desde aquí, nada
+                                        se guarda permanentemente hasta hacer
+                                        COMMIT.
+                                    </p>
+
+                                    <p style="margin: 15px 0;"><strong>2.
+                                            COMMIT</strong></p>
+                                    <p
+                                        style="font-size: 16px; margin: 5px 0 15px 20px;">
+                                        Confirma y guarda todos los cambios de
+                                        la transacción. Los cambios se vuelven
+                                        permanentes.
+                                    </p>
+
+                                    <p style="margin: 15px 0;"><strong>3.
+                                            ROLLBACK</strong></p>
+                                    <p
+                                        style="font-size: 16px; margin: 5px 0 15px 20px;">
+                                        Cancela y deshace TODOS los cambios de
+                                        la transacción. Vuelve al estado
+                                        anterior al BEGIN.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; margin-top: 20px;">
+                                <h3
+                                    style="color: white; margin-top: 0;">Propiedades
+                                    ACID</h3>
+                                <ul
+                                    style="color: white; font-size: 16px; line-height: 1.8; margin: 10px 0;">
+                                    <li><strong>Atomicity:</strong> Todo o
+                                        nada</li>
+                                    <li><strong>Consistency:</strong> Datos
+                                        consistentes</li>
+                                    <li><strong>Isolation:</strong>
+                                        Transacciones aisladas</li>
+                                    <li><strong>Durability:</strong> Cambios
+                                        permanentes</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3
+                                style="color: var(--color-primary); margin-top: 0;">Sintaxis
+                                Básica</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-comment">-- Iniciar transacción</span>
+<span class="code-line"><span class="code-tag">BEGIN</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Operaciones SQL</span></span>
+<span class="code-line"><span class="code-tag">UPDATE</span> productos <span class="code-tag">SET</span> precio = precio * 0.9;</span>
+<span class="code-line"><span class="code-tag">DELETE FROM</span> pedidos <span class="code-tag">WHERE</span> estado = <span class="code-value">'CANCELADO'</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Confirmar cambios (guardar)</span></span>
+<span class="code-line"><span class="code-tag">COMMIT</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- O deshacer cambios (cancelar)</span></span>
+<span class="code-line"><span class="code-comment">-- ROLLBACK;</span></span></code></pre>
+                            </div>
+
+                            <h3
+                                style="color: var(--color-primary); margin-top: 30px;">Ejemplo
+                                con Manejo de Errores</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-tag">BEGIN</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Transferir $100 entre cuentas</span></span>
+<span class="code-line"><span class="code-tag">UPDATE</span> cuentas </span>
+<span class="code-line"><span class="code-tag">SET</span> saldo = saldo - 100 </span>
+<span class="code-line"><span class="code-tag">WHERE</span> id = 1;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-tag">UPDATE</span> cuentas </span>
+<span class="code-line"><span class="code-tag">SET</span> saldo = saldo + 100 </span>
+<span class="code-line"><span class="code-tag">WHERE</span> id = 2;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Si todo OK: guardar</span></span>
+<span class="code-line"><span class="code-tag">COMMIT</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Si hay error: deshacer</span></span>
+<span class="code-line"><span class="code-comment">-- ROLLBACK;</span></span></code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 40px;">
+                        <h3 style="margin-top: 0;">Ejercicio Práctico 1:
+                            Transferencia Bancaria Segura</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Escenario:</strong> Vas a procesar una
+                            devolución completa (como en el ejercicio A14),
+                            pero esta vez usando transacciones para garantizar
+                            que si algo falla, NADA se modifica.
+                        </p>
+
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Paso 1:</strong> Iniciar transacción y
+                            aumentar stock
+                        </p>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-comment">-- Iniciar transacción</span>
+<span class="code-line"><span class="code-tag">BEGIN</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Paso 1: Devolver producto al stock</span></span>
+<span class="code-line"><span class="code-tag">UPDATE</span> productos </span>
+<span class="code-line"><span class="code-tag">SET</span> stock = stock + 1 </span>
+<span class="code-line"><span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'%mouse logitech g502%'</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Verificar que se actualizó correctamente</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, stock <span class="code-tag">FROM</span> productos </span>
+<span class="code-line"><span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'%mouse logitech g502%'</span>;</span></code></pre>
+                        </div>
+
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Paso 2:</strong> Eliminar detalle y
+                            actualizar total del pedido
+                        </p>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-comment">-- Paso 2: Eliminar el detalle del pedido</span>
+<span class="code-line"><span class="code-tag">DELETE FROM</span> detalle_pedido</span>
+<span class="code-line"><span class="code-tag">WHERE</span> pedido_id = 5 </span>
+<span class="code-line">  <span class="code-tag">AND</span> producto_id = (</span>
+<span class="code-line">      <span class="code-tag">SELECT</span> id <span class="code-tag">FROM</span> productos </span>
+<span class="code-line">      <span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'%mouse logitech g502%'</span></span>
+<span class="code-line">  );</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Paso 3: Actualizar total del pedido</span></span>
+<span class="code-line"><span class="code-tag">UPDATE</span> pedidos </span>
+<span class="code-line"><span class="code-tag">SET</span> total = total - 79990 </span>
+<span class="code-line"><span class="code-tag">WHERE</span> id = 5;</span></code></pre>
+                        </div>
+
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Paso 3:</strong> Verificar y decidir (COMMIT
+                            o ROLLBACK)
+                        </p>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-comment">-- Verificar que todo está correcto</span>
+<span class="code-line"><span class="code-tag">SELECT</span> id, total <span class="code-tag">FROM</span> pedidos <span class="code-tag">WHERE</span> id = 5;</span>
+<span class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> detalle_pedido <span class="code-tag">WHERE</span> pedido_id = 5;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Si todo está bien: CONFIRMAR</span></span>
+<span class="code-line"><span class="code-tag">COMMIT</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Si algo salió mal: DESHACER TODO</span></span>
+<span class="code-line"><span class="code-comment">-- ROLLBACK;</span></span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Ejercicio Práctico 2: Probar
+                            ROLLBACK</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Experimentar cómo
+                            ROLLBACK deshace cambios
+                        </p>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-comment">-- 1. Ver precio actual de un producto</span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, precio <span class="code-tag">FROM</span> productos <span class="code-tag">WHERE</span> id = 1;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- 2. Iniciar transacción</span></span>
+<span class="code-line"><span class="code-tag">BEGIN</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- 3. Cambiar el precio (ERROR intencional - precio negativo)</span></span>
+<span class="code-line"><span class="code-tag">UPDATE</span> productos <span class="code-tag">SET</span> precio = -999999 <span class="code-tag">WHERE</span> id = 1;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- 4. Ver el cambio (solo en esta transacción)</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, precio <span class="code-tag">FROM</span> productos <span class="code-tag">WHERE</span> id = 1;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- 5. DESHACER (volver al estado anterior)</span></span>
+<span class="code-line"><span class="code-tag">ROLLBACK</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- 6. Verificar que volvió al precio original</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, precio <span class="code-tag">FROM</span> productos <span class="code-tag">WHERE</span> id = 1;</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">⚠️ Importante sobre
+                            Transacciones</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            <strong>1. Auto-commit:</strong> En PostgreSQL, si
+                            NO usas BEGIN, cada comando se ejecuta en su propia
+                            transacción automática.<br>
+                            <strong>2. Transacciones abiertas:</strong> Si
+                            inicias BEGIN y olvidas hacer COMMIT/ROLLBACK, la
+                            transacción queda abierta (bloqueando recursos).<br>
+                            <strong>3. DDL en transacciones:</strong> En
+                            PostgreSQL puedes hacer ROLLBACK incluso de CREATE
+                            TABLE, DROP TABLE, etc.
+                        </p>
+                    </div>
+
+                    <div class="note-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">💡 Cuándo Usar
+                            Transacciones</h3>
+                        <p
+                            style="font-size: 18px; margin: 10px 0 0 0; line-height: 1.8;">
+                            <strong>Siempre usa transacciones
+                                cuando:</strong><br>
+                            • Múltiples operaciones deben ejecutarse juntas
+                            (transferencias, devoluciones)<br>
+                            • Modificas datos relacionados en varias tablas<br>
+                            • Necesitas verificar antes de confirmar<br>
+                            • Quieres poder deshacer si algo sale mal
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">A17</div>
+                </div>
+            </div>
+
+            <!-- SLIDE A18: BUENAS PRÁCTICAS DML -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Conceptos Avanzados A18</div>
+                    <h1>Buenas Prácticas DML</h1>
+                </div>
+                <div class="content">
+                    <h2>Cómo trabajar de forma segura con datos</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">🛡️ Principio
+                            Fundamental</h3>
+                        <p
+                            style="color: white; font-size: 22px; line-height: 1.8; margin: 15px 0;">
+                            <strong>"Primero verifica, luego ejecuta. Siempre ten un plan B."</strong>
+                        </p>
+                    </div>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">1.
+                                    Regla del SELECT primero</h3>
+                                <p
+                                    style="color: white; font-size: 16px; margin: 10px 0;">
+                                    <strong>NUNCA ejecutes UPDATE o DELETE sin
+                                        antes hacer SELECT</strong>
+                                </p>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 15px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- ❌ MAL: Ejecutar directamente</span>
+<span class="code-line"><span class="code-tag">DELETE FROM</span> productos </span>
+<span class="code-line"><span class="code-tag">WHERE</span> stock = 0;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- ✅ BIEN: Primero verificar</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> productos </span>
+<span class="code-line"><span class="code-tag">WHERE</span> stock = 0;</span>
+<span class="code-line"><span class="code-comment">-- Ver cuántos son y cuáles</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Luego eliminar</span></span>
+<span class="code-line"><span class="code-tag">DELETE FROM</span> productos </span>
+<span class="code-line"><span class="code-tag">WHERE</span> stock = 0;</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">2. Usar
+                                    Transacciones</h3>
+                                <p
+                                    style="color: white; font-size: 16px; margin: 10px 0;">
+                                    Para operaciones críticas, envuélvelas en
+                                    transacciones
+                                </p>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 15px;">
+                                    <pre><code class="code-line"><span class="code-tag">BEGIN</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-tag">UPDATE</span> productos </span>
+<span class="code-line"><span class="code-tag">SET</span> precio = precio * 1.1;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Verificar</span></span>
+<span class="code-line"><span class="code-tag">SELECT COUNT</span>(*), <span class="code-tag">AVG</span>(precio) </span>
+<span class="code-line"><span class="code-tag">FROM</span> productos;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Si OK: COMMIT, si no: ROLLBACK</span></span>
+<span class="code-line"><span class="code-tag">COMMIT</span>;</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+                                <h3 style="color: white; margin-top: 0;">3.
+                                    LIMIT en operaciones masivas</h3>
+                                <p
+                                    style="color: white; font-size: 16px; margin: 10px 0;">
+                                    Prueba con pocos registros primero
+                                </p>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 15px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- Primero con LIMIT</span>
+<span class="code-line"><span class="code-tag">UPDATE</span> productos </span>
+<span class="code-line"><span class="code-tag">SET</span> activo = <span class="code-value">FALSE</span></span>
+<span class="code-line"><span class="code-tag">WHERE</span> id <span class="code-tag">IN</span> (</span>
+<span class="code-line">    <span class="code-tag">SELECT</span> id <span class="code-tag">FROM</span> productos </span>
+<span class="code-line">    <span class="code-tag">WHERE</span> stock = 0 </span>
+<span class="code-line">    <span class="code-tag">LIMIT</span> 5 <span class="code-comment">← Primero 5</span></span>
+<span class="code-line">);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Si funciona bien, quitar LIMIT</span></span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">4.
+                                    Backup antes de modificar</h3>
+                                <p
+                                    style="color: white; font-size: 16px; margin: 10px 0;">
+                                    Respalda los datos que vas a
+                                    modificar/eliminar
+                                </p>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 15px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- Crear tabla de respaldo</span>
+<span class="code-line"><span class="code-tag">CREATE TABLE</span> productos_backup </span>
+<span class="code-line"><span class="code-tag">AS SELECT</span> * <span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> stock = 0;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Ahora sí eliminar</span></span>
+<span class="code-line"><span class="code-tag">DELETE FROM</span> productos </span>
+<span class="code-line"><span class="code-tag">WHERE</span> stock = 0;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Si algo sale mal, restaurar:</span></span>
+<span class="code-line"><span class="code-comment">-- INSERT INTO productos </span></span>
+<span class="code-line"><span class="code-comment">-- SELECT * FROM productos_backup;</span></span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">5.
+                                    Nunca confíes en el WHERE</h3>
+                                <p
+                                    style="color: white; font-size: 16px; margin: 10px 0;">
+                                    Cuenta cuántos registros se afectarán
+                                </p>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 15px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- Contar primero</span>
+<span class="code-line"><span class="code-tag">SELECT COUNT</span>(*) </span>
+<span class="code-line"><span class="code-tag">FROM</span> pedidos </span>
+<span class="code-line"><span class="code-tag">WHERE</span> estado = <span class="code-value">'CANCELADO'</span>;</span>
+<span class="code-line"><span class="code-comment">-- Resultado: 150 registros</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Si el número es razonable:</span></span>
+<span class="code-line"><span class="code-tag">DELETE FROM</span> pedidos </span>
+<span class="code-line"><span class="code-tag">WHERE</span> estado = <span class="code-value">'CANCELADO'</span>;</span>
+<span class="code-line"><span class="code-comment">-- DELETE 150 ← Coincide ✓</span></span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; border: none;">
+                                <h3 style="color: #333; margin-top: 0;">6.
+                                    Validar datos ANTES de insertar</h3>
+                                <p style="font-size: 16px; margin: 10px 0;">
+                                    Verifica que no existan duplicados o datos
+                                    inválidos
+                                </p>
+                                <div class="code-block"
+                                    style="margin-top: 15px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- Antes de insertar un cliente</span>
+<span class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> clientes </span>
+<span class="code-line"><span class="code-tag">WHERE</span> email = <span class="code-value">'nuevo@email.com'</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Si NO existe (0 filas):</span></span>
+<span class="code-line"><span class="code-tag">INSERT INTO</span> clientes (...) </span>
+<span class="code-line"><span class="code-tag">VALUES</span> (...);</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 40px;">
+                        <h3 style="margin-top: 0;">Ejercicio Práctico: Aplicar
+                            Buenas Prácticas</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Escenario:</strong> Necesitas eliminar todos
+                            los productos con stock = 0
+                            que NO se hayan vendido nunca. Hazlo siguiendo TODAS
+                            las buenas prácticas.
+                        </p>
+
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Paso 1: Identificar y contar</strong>
+                        </p>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-comment">-- 1. Ver cuáles son</span>
+<span class="code-line"><span class="code-tag">SELECT</span> p.id, p.nombre, p.stock</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos p</span>
+<span class="code-line"><span class="code-tag">WHERE</span> p.stock = 0</span>
+<span class="code-line">  <span class="code-tag">AND</span> p.id <span class="code-tag">NOT IN</span> (</span>
+<span class="code-line">      <span class="code-tag">SELECT DISTINCT</span> producto_id </span>
+<span class="code-line">      <span class="code-tag">FROM</span> detalle_pedido</span>
+<span class="code-line">  );</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- 2. Contar cuántos son</span></span>
+<span class="code-line"><span class="code-tag">SELECT COUNT</span>(*)</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos p</span>
+<span class="code-line"><span class="code-tag">WHERE</span> p.stock = 0</span>
+<span class="code-line">  <span class="code-tag">AND</span> p.id <span class="code-tag">NOT IN</span> (</span>
+<span class="code-line">      <span class="code-tag">SELECT DISTINCT</span> producto_id </span>
+<span class="code-line">      <span class="code-tag">FROM</span> detalle_pedido</span>
+<span class="code-line">  );</span></code></pre>
+                        </div>
+
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Paso 2: Crear backup</strong>
+                        </p>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-comment">-- Respaldar productos a eliminar</span>
+<span class="code-line"><span class="code-tag">CREATE TABLE</span> productos_eliminados_<span class="code-tag">BACKUP</span> <span class="code-tag">AS</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> stock = 0</span>
+<span class="code-line">  <span class="code-tag">AND</span> id <span class="code-tag">NOT IN</span> (</span>
+<span class="code-line">      <span class="code-tag">SELECT DISTINCT</span> producto_id </span>
+<span class="code-line">      <span class="code-tag">FROM</span> detalle_pedido</span>
+<span class="code-line">  );</span></code></pre>
+                        </div>
+
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Paso 3: Eliminar con transacción</strong>
+                        </p>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-comment">-- Iniciar transacción</span>
+<span class="code-line"><span class="code-tag">BEGIN</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Eliminar</span></span>
+<span class="code-line"><span class="code-tag">DELETE FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> stock = 0</span>
+<span class="code-line">  <span class="code-tag">AND</span> id <span class="code-tag">NOT IN</span> (</span>
+<span class="code-line">      <span class="code-tag">SELECT DISTINCT</span> producto_id </span>
+<span class="code-line">      <span class="code-tag">FROM</span> detalle_pedido</span>
+<span class="code-line">  );</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Verificar el número de eliminados</span></span>
+<span class="code-line"><span class="code-comment">-- Debe coincidir con el COUNT anterior</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Si coincide: confirmar</span></span>
+<span class="code-line"><span class="code-tag">COMMIT</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Si NO coincide: deshacer</span></span>
+<span class="code-line"><span class="code-comment">-- ROLLBACK;</span></span></code></pre>
+                        </div>
+
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Paso 4: Verificar resultado</strong>
+                        </p>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-comment">-- Confirmar que ya no existen</span>
+<span class="code-line"><span class="code-tag">SELECT COUNT</span>(*) <span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> stock = 0</span>
+<span class="code-line">  <span class="code-tag">AND</span> id <span class="code-tag">NOT IN</span> (</span>
+<span class="code-line">      <span class="code-tag">SELECT DISTINCT</span> producto_id </span>
+<span class="code-line">      <span class="code-tag">FROM</span> detalle_pedido</span>
+<span class="code-line">  );</span>
+<span class="code-line"><span class="code-comment">-- Debe devolver 0</span></span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">🔴 Nunca hagas esto en
+                            producción</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            • DELETE/UPDATE sin WHERE<br>
+                            • TRUNCATE sin verificar dependencias<br>
+                            • Modificar datos sin transacción<br>
+                            • Ejecutar scripts sin probarlos primero<br>
+                            • Trabajar directamente en producción (usa
+                            staging/dev)
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">A18</div>
+                </div>
+            </div>
+
+            <!-- SLIDE A19: ERRORES COMUNES Y CÓMO EVITARLOS -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Conceptos Avanzados A19</div>
+                    <h1>Errores Comunes y Cómo Evitarlos</h1>
+                </div>
+                <div class="content">
+                    <h2>Aprende de los errores más frecuentes</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">⚠️ Los 10
+                            Errores Más Comunes</h3>
+                        <p
+                            style="color: white; font-size: 20px; line-height: 1.8; margin: 15px 0;">
+                            Estos son los errores que TODO desarrollador ha
+                            cometido al menos una vez.
+                            Aprende a identificarlos y evitarlos.
+                        </p>
+                    </div>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">❌ Error
+                                    1: Olvidar el WHERE</h3>
+                                <p
+                                    style="color: white; font-size: 16px; margin: 10px 0;">
+                                    <strong>El error más destructivo de
+                                        todos</strong>
+                                </p>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- ❌ PELIGRO: Actualiza TODOS</span>
+<span class="code-line"><span class="code-tag">UPDATE</span> productos </span>
+<span class="code-line"><span class="code-tag">SET</span> precio = 0;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- ✅ CORRECTO: Con WHERE</span></span>
+<span class="code-line"><span class="code-tag">UPDATE</span> productos </span>
+<span class="code-line"><span class="code-tag">SET</span> precio = 0</span>
+<span class="code-line"><span class="code-tag">WHERE</span> id = 123;</span></code></pre>
+                                </div>
+                                <p
+                                    style="color: white; font-size: 14px; margin-top: 10px; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 4px;">
+                                    <strong>Solución:</strong> SIEMPRE escribe
+                                    el WHERE primero, incluso antes del SET
+                                </p>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">❌ Error
+                                    2: Comillas simples vs dobles</h3>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- ❌ ERROR: Comillas dobles en valores</span>
+<span class="code-line"><span class="code-tag">INSERT INTO</span> clientes (nombre)</span>
+<span class="code-line"><span class="code-tag">VALUES</span> ("Juan"); <span class="code-comment">← Error</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- ✅ CORRECTO: Comillas simples</span></span>
+<span class="code-line"><span class="code-tag">INSERT INTO</span> clientes (nombre)</span>
+<span class="code-line"><span class="code-tag">VALUES</span> (<span class="code-value">'Juan'</span>);</span></code></pre>
+                                </div>
+                                <p
+                                    style="color: white; font-size: 14px; margin-top: 10px; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 4px;">
+                                    <strong>Regla:</strong> Comillas simples (')
+                                    para valores, dobles (") para nombres de
+                                    columnas (casi nunca se usan)
+                                </p>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">❌ Error
+                                    3: NULL vs 0 vs ''</h3>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- ❌ ERROR: Comparar NULL con =</span>
+<span class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> clientes</span>
+<span class="code-line"><span class="code-tag">WHERE</span> telefono = <span class="code-tag">NULL</span>; <span class="code-comment">← No funciona</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- ✅ CORRECTO: Usar IS NULL</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> clientes</span>
+<span class="code-line"><span class="code-tag">WHERE</span> telefono <span class="code-tag">IS NULL</span>;</span></code></pre>
+                                </div>
+                                <p
+                                    style="color: white; font-size: 14px; margin-top: 10px; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 4px;">
+                                    <strong>Importante:</strong> NULL ≠ 0 ≠ ''
+                                    (cadena vacía). Son tres cosas diferentes.
+                                </p>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">❌ Error
+                                    4: COUNT(*) vs COUNT(columna)</h3>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- Confusión común</span>
+<span class="code-line"><span class="code-tag">SELECT COUNT</span>(telefono) </span>
+<span class="code-line"><span class="code-tag">FROM</span> clientes;</span>
+<span class="code-line"><span class="code-comment">-- Resultado: 8 (solo cuenta NO NULL)</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-tag">SELECT COUNT</span>(*) </span>
+<span class="code-line"><span class="code-tag">FROM</span> clientes;</span>
+<span class="code-line"><span class="code-comment">-- Resultado: 10 (cuenta todas las filas)</span></span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); color: white; border: none;">
+                                <h3 style="color: white; margin-top: 0;">❌ Error
+                                    5: Usar SELECT * en producción</h3>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- ❌ MALO: Trae todo (lento, desperdicia recursos)</span>
+<span class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> productos;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- ✅ BUENO: Solo lo que necesitas</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> id, nombre, precio </span>
+<span class="code-line"><span class="code-tag">FROM</span> productos;</span></code></pre>
+                                </div>
+                                <p
+                                    style="color: white; font-size: 14px; margin-top: 10px; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 4px;">
+                                    <strong>Nota:</strong> SELECT * está bien
+                                    para desarrollo/pruebas, no para producción
+                                </p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">❌ Error
+                                    6: Olvidar columnas en INSERT</h3>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- ❌ ERROR: Faltan columnas</span>
+<span class="code-line"><span class="code-tag">INSERT INTO</span> productos </span>
+<span class="code-line"><span class="code-tag">VALUES</span> (<span class="code-value">'Mouse'</span>, 25990);</span>
+<span class="code-line"><span class="code-comment">-- ERROR: column count mismatch</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- ✅ CORRECTO: Especificar columnas</span></span>
+<span class="code-line"><span class="code-tag">INSERT INTO</span> productos (nombre, precio)</span>
+<span class="code-line"><span class="code-tag">VALUES</span> (<span class="code-value">'Mouse'</span>, 25990);</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">❌ Error
+                                    7: Tipos de datos incorrectos</h3>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- ❌ ERROR: Número como texto</span>
+<span class="code-line"><span class="code-tag">UPDATE</span> productos </span>
+<span class="code-line"><span class="code-tag">SET</span> precio = <span class="code-value">'25990'</span>; <span class="code-comment">← Comillas</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- ✅ CORRECTO: Número sin comillas</span></span>
+<span class="code-line"><span class="code-tag">UPDATE</span> productos </span>
+<span class="code-line"><span class="code-tag">SET</span> precio = 25990;</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">❌ Error
+                                    8: WHERE vs HAVING confundidos</h3>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- ❌ ERROR: COUNT en WHERE</span>
+<span class="code-line"><span class="code-tag">SELECT</span> categoria_id, <span class="code-tag">COUNT</span>(*)</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> <span class="code-tag">COUNT</span>(*) > 10 <span class="code-comment">← Error</span></span>
+<span class="code-line"><span class="code-tag">GROUP BY</span> categoria_id;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- ✅ CORRECTO: COUNT en HAVING</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> categoria_id, <span class="code-tag">COUNT</span>(*)</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">GROUP BY</span> categoria_id</span>
+<span class="code-line"><span class="code-tag">HAVING</span> <span class="code-tag">COUNT</span>(*) > 10;</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">❌ Error
+                                    9: Violar Foreign Keys</h3>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- ❌ ERROR: Categoría no existe</span>
+<span class="code-line"><span class="code-tag">INSERT INTO</span> productos </span>
+<span class="code-line">  (nombre, precio, categoria_id)</span>
+<span class="code-line"><span class="code-tag">VALUES</span> (<span class="code-value">'Mouse'</span>, 25990, 999);</span>
+<span class="code-line"><span class="code-comment">-- ERROR: FK violation</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- ✅ CORRECTO: Verificar primero</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> id <span class="code-tag">FROM</span> categorias </span>
+<span class="code-line"><span class="code-tag">WHERE</span> id = 999;</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); color: white; border: none;">
+                                <h3 style="color: white; margin-top: 0;">❌ Error
+                                    10: No cerrar transacciones</h3>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- ❌ PROBLEMA: BEGIN sin COMMIT/ROLLBACK</span>
+<span class="code-line"><span class="code-tag">BEGIN</span>;</span>
+<span class="code-line"><span class="code-tag">UPDATE</span> productos <span class="code-tag">SET</span> precio = 1000;</span>
+<span class="code-line"><span class="code-comment">-- ... te vas sin hacer COMMIT</span></span>
+<span class="code-line"><span class="code-comment">-- La transacción queda ABIERTA (bloquea tabla)</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- ✅ SIEMPRE cerrar con:</span></span>
+<span class="code-line"><span class="code-tag">COMMIT</span>; <span class="code-comment">-- o ROLLBACK;</span></span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 40px;">
+                        <h3 style="margin-top: 0;">Ejercicio: Encuentra y
+                            Corrige los Errores</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Cada query tiene un error. Identifícalo y
+                                corrígelo:</strong>
+                        </p>
+
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-comment">-- Query 1: ¿Qué está mal?</span>
+<span class="code-line"><span class="code-tag">DELETE FROM</span> productos;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Query 2: ¿Qué está mal?</span></span>
+<span class="code-line"><span class="code-tag">UPDATE</span> productos <span class="code-tag">SET</span> precio = <span class="code-value">"25990"</span> <span class="code-tag">WHERE</span> id = 1;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Query 3: ¿Qué está mal?</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> clientes <span class="code-tag">WHERE</span> telefono = <span class="code-tag">NULL</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Query 4: ¿Qué está mal?</span></span>
+<span class="code-line"><span class="code-tag">INSERT INTO</span> productos <span class="code-tag">VALUES</span> (<span class="code-value">'Mouse'</span>, 25990);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Query 5: ¿Qué está mal?</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> categoria_id, <span class="code-tag">COUNT</span>(*)</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> <span class="code-tag">COUNT</span>(*) > 5</span>
+<span class="code-line"><span class="code-tag">GROUP BY</span> categoria_id;</span></code></pre>
+                        </div>
+
+                        <p style="font-size: 18px; margin: 20px 0 10px 0;">
+                            <strong>Respuestas:</strong>
+                        </p>
+                        <ul
+                            style="font-size: 16px; line-height: 1.8; margin: 10px 0 0 20px;">
+                            <li><strong>Query 1:</strong> Falta WHERE (elimina
+                                TODOS los productos)</li>
+                            <li><strong>Query 2:</strong> Precio con comillas
+                                dobles (debería ser sin comillas: 25990)</li>
+                            <li><strong>Query 3:</strong> Usar = con NULL (debe
+                                ser: WHERE telefono IS NULL)</li>
+                            <li><strong>Query 4:</strong> Faltan nombres de
+                                columnas en INSERT</li>
+                            <li><strong>Query 5:</strong> COUNT en WHERE (debe
+                                ir en HAVING después de GROUP BY)</li>
+                        </ul>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">🛡️ Checklist Antes de
+                            Ejecutar</h3>
+                        <p
+                            style="font-size: 18px; margin: 10px 0 0 0; line-height: 2;">
+                            ☑ ¿Tiene WHERE mi UPDATE/DELETE?<br>
+                            ☑ ¿Hice SELECT primero para verificar?<br>
+                            ☑ ¿Usé transacción (BEGIN)?<br>
+                            ☑ ¿Conté cuántos registros se afectarán?<br>
+                            ☑ ¿Hice backup de los datos a modificar?<br>
+                            ☑ ¿Probé en desarrollo antes que producción?
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">A19</div>
+                </div>
+            </div>
+
+            <!-- SLIDE A20: EJERCICIO FINAL INTEGRADOR AVANZADO -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Ejercicio Final A20</div>
+                    <h1>Caso Integrador Avanzado</h1>
+                </div>
+                <div class="content">
+                    <h2>Aplicación real: Cierre de mes en la tienda</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">📊 Escenario
+                            Completo</h3>
+                        <p
+                            style="color: white; font-size: 20px; line-height: 1.8; margin: 15px 0;">
+                            Es fin de mes y debes realizar el proceso completo
+                            de cierre: aplicar descuentos automáticos,
+                            procesar devoluciones, actualizar inventario,
+                            limpiar datos antiguos, y generar reportes.
+                            TODO debe hacerse con transacciones y buenas
+                            prácticas.
+                        </p>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Tarea 1: Aplicar descuentos
+                            de fin de mes (UPDATE con validación)</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Aplicar 20% de descuento
+                            a productos con stock > 50 unidades
+                            (exceso de inventario), pero SOLO si el precio final
+                            queda por encima de $10.000
+                        </p>
+
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Pasos a seguir:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li><strong>1.</strong> Identificar productos con
+                                stock > 50</li>
+                            <li><strong>2.</strong> Calcular precio con 20%
+                                descuento (precio * 0.8)</li>
+                            <li><strong>3.</strong> Verificar que el nuevo
+                                precio sea >= 10000</li>
+                            <li><strong>4.</strong> Crear tabla backup antes de
+                                actualizar</li>
+                            <li><strong>5.</strong> Hacer UPDATE en
+                                transacción</li>
+                            <li><strong>6.</strong> Verificar cuántos productos
+                                se actualizaron</li>
+                        </ul>
+
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-comment">-- Paso 1: Ver productos candidatos</span>
+<span class="code-line"><span class="code-tag">SELECT</span> </span>
+<span class="code-line">    id, nombre, precio, stock,</span>
+<span class="code-line">    precio * 0.8 <span class="code-tag">AS</span> precio_con_descuento</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> stock > 50</span>
+<span class="code-line">  <span class="code-tag">AND</span> (precio * 0.8) >= 10000;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Paso 2: Contar cuántos son</span></span>
+<span class="code-line"><span class="code-tag">SELECT COUNT</span>(*) <span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> stock > 50 <span class="code-tag">AND</span> (precio * 0.8) >= 10000;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Paso 3: Backup</span></span>
+<span class="code-line"><span class="code-tag">CREATE TABLE</span> productos_backup_cierre <span class="code-tag">AS</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> stock > 50 <span class="code-tag">AND</span> (precio * 0.8) >= 10000;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Paso 4: Actualizar con transacción</span></span>
+<span class="code-line"><span class="code-tag">BEGIN</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-tag">UPDATE</span> productos</span>
+<span class="code-line"><span class="code-tag">SET</span> precio = precio * 0.8</span>
+<span class="code-line"><span class="code-tag">WHERE</span> stock > 50 </span>
+<span class="code-line">  <span class="code-tag">AND</span> (precio * 0.8) >= 10000;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Verificar resultado (debe coincidir con COUNT anterior)</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-tag">COMMIT</span>; <span class="code-comment">-- Si OK, sino: ROLLBACK;</span></span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Tarea 2: Procesar múltiples
+                            devoluciones (INSERT + UPDATE + DELETE)</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Escenario:</strong> 3 clientes devolvieron
+                            productos. Debes: crear tabla de devoluciones,
+                            registrar cada devolución, actualizar stock,
+                            eliminar detalles, y ajustar totales de pedidos.
+                        </p>
+
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Devoluciones a procesar:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Pedido #3, Producto: "Samsung Galaxy S23",
+                                Cantidad: 1</li>
+                            <li>Pedido #5, Producto: "Mouse Logitech G502",
+                                Cantidad: 1</li>
+                            <li>Pedido #7, Producto: "MacBook Air M2", Cantidad:
+                                1</li>
+                        </ul>
+
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-comment">-- Paso 1: Crear tabla de devoluciones si no existe</span>
+<span class="code-line"><span class="code-tag">CREATE TABLE IF NOT EXISTS</span> devoluciones (</span>
+<span class="code-line">    id <span class="code-tag">SERIAL PRIMARY KEY</span>,</span>
+<span class="code-line">    pedido_id <span class="code-tag">INTEGER</span>,</span>
+<span class="code-line">    producto_id <span class="code-tag">INTEGER</span>,</span>
+<span class="code-line">    cantidad <span class="code-tag">INTEGER</span>,</span>
+<span class="code-line">    monto_devuelto <span class="code-tag">DECIMAL</span>(10,2),</span>
+<span class="code-line">    fecha_devolucion <span class="code-tag">TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span></span>
+<span class="code-line">);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Paso 2: Procesar TODAS las devoluciones en UNA transacción</span></span>
+<span class="code-line"><span class="code-tag">BEGIN</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Devolución 1: Samsung Galaxy S23</span></span>
+<span class="code-line"><span class="code-tag">INSERT INTO</span> devoluciones (pedido_id, producto_id, cantidad, monto_devuelto)</span>
+<span class="code-line"><span class="code-tag">SELECT</span> 3, id, 1, precio</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos </span>
+<span class="code-line"><span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'%samsung galaxy s23%'</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-tag">UPDATE</span> productos <span class="code-tag">SET</span> stock = stock + 1 </span>
+<span class="code-line"><span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'%samsung galaxy s23%'</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-tag">UPDATE</span> pedidos <span class="code-tag">SET</span> total = total - (</span>
+<span class="code-line">    <span class="code-tag">SELECT</span> precio <span class="code-tag">FROM</span> productos </span>
+<span class="code-line">    <span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'%samsung galaxy s23%'</span></span>
+<span class="code-line">) <span class="code-tag">WHERE</span> id = 3;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-tag">DELETE FROM</span> detalle_pedido </span>
+<span class="code-line"><span class="code-tag">WHERE</span> pedido_id = 3 </span>
+<span class="code-line">  <span class="code-tag">AND</span> producto_id = (<span class="code-tag">SELECT</span> id <span class="code-tag">FROM</span> productos </span>
+<span class="code-line">                      <span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'%samsung galaxy s23%'</span>);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Repetir para las otras 2 devoluciones...</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Verificar que todo esté correcto</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> devoluciones;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-tag">COMMIT</span>;</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Tarea 3: Limpieza de datos
+                            antiguos (DELETE con múltiples condiciones)</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Eliminar pedidos
+                            cancelados de hace más de 6 meses Y sus detalles
+                        </p>
+
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-comment">-- Paso 1: Identificar pedidos a eliminar</span>
+<span class="code-line"><span class="code-tag">SELECT</span> id, fecha_pedido, estado, total</span>
+<span class="code-line"><span class="code-tag">FROM</span> pedidos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> estado = <span class="code-value">'CANCELADO'</span></span>
+<span class="code-line">  <span class="code-tag">AND</span> fecha_pedido < <span class="code-tag">CURRENT_DATE</span> - <span class="code-tag">INTERVAL</span> <span class="code-value">'6 months'</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Paso 2: Backup</span></span>
+<span class="code-line"><span class="code-tag">CREATE TABLE</span> pedidos_cancelados_backup <span class="code-tag">AS</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> pedidos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> estado = <span class="code-value">'CANCELADO'</span></span>
+<span class="code-line">  <span class="code-tag">AND</span> fecha_pedido < <span class="code-tag">CURRENT_DATE</span> - <span class="code-tag">INTERVAL</span> <span class="code-value">'6 months'</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Paso 3: Eliminar en orden (primero detalles, luego pedidos)</span></span>
+<span class="code-line"><span class="code-tag">BEGIN</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Primero eliminar detalles</span></span>
+<span class="code-line"><span class="code-tag">DELETE FROM</span> detalle_pedido</span>
+<span class="code-line"><span class="code-tag">WHERE</span> pedido_id <span class="code-tag">IN</span> (</span>
+<span class="code-line">    <span class="code-tag">SELECT</span> id <span class="code-tag">FROM</span> pedidos</span>
+<span class="code-line">    <span class="code-tag">WHERE</span> estado = <span class="code-value">'CANCELADO'</span></span>
+<span class="code-line">      <span class="code-tag">AND</span> fecha_pedido < <span class="code-tag">CURRENT_DATE</span> - <span class="code-tag">INTERVAL</span> <span class="code-value">'6 months'</span></span>
+<span class="code-line">);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Luego eliminar pedidos</span></span>
+<span class="code-line"><span class="code-tag">DELETE FROM</span> pedidos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> estado = <span class="code-value">'CANCELADO'</span></span>
+<span class="code-line">  <span class="code-tag">AND</span> fecha_pedido < <span class="code-tag">CURRENT_DATE</span> - <span class="code-tag">INTERVAL</span> <span class="code-value">'6 months'</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-tag">COMMIT</span>;</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Tarea 4: Generar reporte de
+                            cierre (SELECT complejo)</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Crear un reporte que
+                            muestre por categoría: total vendido,
+                            productos activos, stock total, y promedio de precio
+                        </p>
+
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-tag">SELECT</span> </span>
+<span class="code-line">    c.nombre <span class="code-tag">AS</span> categoria,</span>
+<span class="code-line">    <span class="code-tag">COUNT</span>(<span class="code-tag">DISTINCT</span> p.id) <span class="code-tag">AS</span> productos_activos,</span>
+<span class="code-line">    <span class="code-tag">SUM</span>(p.stock) <span class="code-tag">AS</span> stock_total,</span>
+<span class="code-line">    <span class="code-tag">AVG</span>(p.precio)::<span class="code-tag">DECIMAL</span>(10,2) <span class="code-tag">AS</span> precio_promedio,</span>
+<span class="code-line">    <span class="code-tag">COALESCE</span>(<span class="code-tag">SUM</span>(dp.subtotal), 0)::<span class="code-tag">DECIMAL</span>(10,2) <span class="code-tag">AS</span> total_vendido_mes</span>
+<span class="code-line"><span class="code-tag">FROM</span> categorias c</span>
+<span class="code-line"><span class="code-tag">LEFT JOIN</span> productos p <span class="code-tag">ON</span> c.id = p.categoria_id</span>
+<span class="code-line"><span class="code-tag">LEFT JOIN</span> detalle_pedido dp <span class="code-tag">ON</span> p.id = dp.producto_id</span>
+<span class="code-line"><span class="code-tag">LEFT JOIN</span> pedidos pe <span class="code-tag">ON</span> dp.pedido_id = pe.id</span>
+<span class="code-line">    <span class="code-tag">AND</span> pe.fecha_pedido >= <span class="code-tag">DATE_TRUNC</span>(<span class="code-value">'month'</span>, <span class="code-tag">CURRENT_DATE</span>)</span>
+<span class="code-line"><span class="code-tag">WHERE</span> p.activo = <span class="code-value">TRUE</span></span>
+<span class="code-line"><span class="code-tag">GROUP BY</span> c.id, c.nombre</span>
+<span class="code-line"><span class="code-tag">ORDER BY</span> total_vendido_mes <span class="code-tag">DESC</span>;</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box" style="margin-top: 40px;">
+                        <h3 style="color: white; margin-top: 0;">🎯 Entregable
+                            Final</h3>
+                        <p
+                            style="color: white; font-size: 18px; line-height: 1.8; margin: 15px 0;">
+                            Completa las 4 tareas aplicando TODO lo aprendido:
+                            transacciones, validaciones,
+                            backups, y buenas prácticas. Este ejercicio simula
+                            un proceso real de cierre mensual
+                            en una tienda online.
+                        </p>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">✅ Checklist de
+                            Validación</h3>
+                        <p
+                            style="font-size: 18px; margin: 10px 0 0 0; line-height: 2;">
+                            ☑ Todas las operaciones en transacciones
+                            (BEGIN/COMMIT)<br>
+                            ☑ SELECT antes de cada UPDATE/DELETE<br>
+                            ☑ Backups creados antes de modificar<br>
+                            ☑ Conteos verificados (registros afectados
+                            coinciden)<br>
+                            ☑ Foreign keys respetadas (orden correcto de
+                            eliminación)<br>
+                            ☑ Reporte generado correctamente
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">A20</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="navigation">
+            <button id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+            <button id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+        </div>
+
+        <script src="./manipulación de datos.js"></script>
+    </body>
+</html>
